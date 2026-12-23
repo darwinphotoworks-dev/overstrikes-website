@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#171615">
+<title>OVERSTRIKES / Reset Password</title>
+<style>
+:root{color-scheme:dark;--bg:#141312;--panel:#211f1d;--cream:#f4efe6;--muted:#a9a095;--line:#48413a;--wine:#741d2f;--gold:#d8b982;--red:#e59b9b;--green:#91b69a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 80% 10%,#49212a 0,transparent 38%),var(--bg);color:var(--cream);font:14px Arial,sans-serif}
+.card{width:min(100%,460px);padding:38px;background:var(--panel);border:1px solid var(--line);box-shadow:0 25px 80px #0006}
+.brand{font-size:34px;font-weight:900;letter-spacing:-1.5px}.brand span{color:var(--gold)}
+h1{font-size:25px;text-transform:uppercase;margin:30px 0 8px}p{color:var(--muted);font-size:13px;line-height:1.7}
+label{display:block;margin:18px 0 8px;font-size:10px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#c8beb1}
+input{width:100%;padding:14px;background:#151413;border:1px solid var(--line);color:#fff;font:inherit;outline:none}input:focus{border-color:var(--gold)}
+button{width:100%;margin-top:22px;padding:15px;border:0;background:var(--wine);color:#fff;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+#message{min-height:22px;margin-top:16px;font-size:12px;line-height:1.6;color:var(--red)}.foot{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;font-size:10px;color:#8f877d;line-height:1.7}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">OVER<span>STRIKES</span></div>
+  <h1>Set a new password</h1>
+  <p>Enter a new password for your OVERSTRIKES administrator account. Use at least 8 characters.</p>
+  <form id="resetForm">
+    <label for="password">New password</label>
+    <input id="password" type="password" minlength="8" autocomplete="new-password" required>
+    <label for="confirmPassword">Confirm new password</label>
+    <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+    <button id="submitButton" type="submit" disabled>Verify recovery link…</button>
+  </form>
+  <div id="message" role="status">Checking your secure recovery link…</div>
+  <div class="foot">SECURE ACCOUNT RECOVERY · Never share your password or recovery link with anyone.</div>
+</main>
+<script>
+(() => {
+  const SUPABASE_URL = "https://hoepvznogihfuybvyhfi.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_16DiEQLlA0qbpc-nTwOBLA_R4i1l1rC-";
+  const form = document.getElementById("resetForm");
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("message");
+  let client;
+  let recoveryReady = false;
+  const say = (text, ok = false) => {
+    message.textContent = text;
+    message.style.color = ok ? "var(--green)" : "var(--red)";
+  };
+  async function loadLibrary() {
+    for (const src of [
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+      "https://unpkg.com/@supabase/supabase-js@2"
+    ]) {
+      try {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          const timer = setTimeout(() => { script.remove(); reject(new Error("CDN timeout")); }, 12000);
+          script.src = src;
+          script.onload = () => { clearTimeout(timer); resolve(); };
+          script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error("CDN unavailable")); };
+          document.head.appendChild(script);
+        });
+        if (window.supabase?.createClient) return true;
+      } catch (_) {}
+    }
+    return false;
+  }
+  async function init() {
+    const loaded = await loadLibrary();
+    if (!loaded) { say("Could not load the secure sign-in library. Refresh this page and try again."); return; }
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    const { data, error } = await client.auth.getSession();
+    if (error) { say("The recovery link could not be verified. Request a new password recovery email."); return; }
+    if (data.session) {
+      recoveryReady = true;
+      button.disabled = false;
+      button.textContent = "Update password";
+      say("Recovery link verified. You can now set your new password.", true);
+    } else {
+      say("This recovery link is invalid, expired, or already used. Request a new password recovery email.");
+    }
+  }
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!client || !recoveryReady) return;
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    if (password.length < 8) { say("Use a password with at least 8 characters."); return; }
+    if (password !== confirm) { say("The two passwords do not match."); return; }
+    button.disabled = true;
+    button.textContent = "Updating…";
+    const { error } = await client.auth.updateUser({ password });
+    if (error) {
+      button.disabled = false;
+      button.textContent = "Update password";
+      say(error.message || "Password could not be updated. Request a new recovery email.");
+      return;
+    }
+    await client.auth.signOut();
+    recoveryReady = false;
+    form.reset();
+    say("Your password has been updated. Return to the OVERSTRIKES Admin page and sign in with your new password.", true);
+    button.textContent = "Password updated";
+  });
+  init();
+})();
+</script>
+</body>
+</html>
