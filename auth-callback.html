@@ -16,6 +16,7 @@ label{display:block;margin:18px 0 8px;font-size:10px;font-weight:bold;letter-spa
 input{width:100%;padding:14px;background:#151413;border:1px solid var(--line);color:#fff;font:inherit;outline:none}input:focus{border-color:var(--gold)}
 button{width:100%;margin-top:22px;padding:15px;border:0;background:var(--wine);color:#fff;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 #message{min-height:22px;margin-top:16px;font-size:12px;line-height:1.6;color:var(--red)}.foot{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;font-size:10px;color:#8f877d;line-height:1.7}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -23,14 +24,18 @@ button{width:100%;margin-top:22px;padding:15px;border:0;background:var(--wine);c
   <div class="brand">OVER<span>STRIKES</span></div>
   <h1>Set a new password</h1>
   <p>Enter a new password for your OVERSTRIKES administrator account. Use at least 8 characters.</p>
-  <form id="resetForm">
+  <section id="verifyPanel" hidden>
+    <p>Your recovery request is ready. Select the button below to verify it and continue. Opening this page alone will not consume the recovery link.</p>
+    <button id="verifyButton" type="button">Verify recovery link</button>
+  </section>
+  <form id="resetForm" hidden>
     <label for="password">New password</label>
     <input id="password" type="password" minlength="8" autocomplete="new-password" required>
     <label for="confirmPassword">Confirm new password</label>
     <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
-    <button id="submitButton" type="submit" disabled>Verify recovery link…</button>
+    <button id="submitButton" type="submit" disabled>Update password</button>
   </form>
-  <div id="message" role="status">Checking your secure recovery link…</div>
+  <div id="message" role="status">Preparing secure password recovery…</div>
   <div class="foot">SECURE ACCOUNT RECOVERY · Never share your password or recovery link with anyone.</div>
 </main>
 <script>
@@ -39,7 +44,12 @@ button{width:100%;margin-top:22px;padding:15px;border:0;background:var(--wine);c
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_16DiEQLlA0qbpc-nTwOBLA_R4i1l1rC-";
   const form = document.getElementById("resetForm");
   const button = document.getElementById("submitButton");
+  const verifyPanel = document.getElementById("verifyPanel");
+  const verifyButton = document.getElementById("verifyButton");
   const message = document.getElementById("message");
+  const params = new URLSearchParams(window.location.search);
+  const tokenHash = params.get("token_hash");
+  const recoveryType = params.get("type");
   let client;
   let recoveryReady = false;
   const say = (text, ok = false) => {
@@ -69,19 +79,49 @@ button{width:100%;margin-top:22px;padding:15px;border:0;background:var(--wine);c
     const loaded = await loadLibrary();
     if (!loaded) { say("Could not load the secure sign-in library. Refresh this page and try again."); return; }
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !tokenHash }
     });
-    const { data, error } = await client.auth.getSession();
-    if (error) { say("The recovery link could not be verified. Request a new password recovery email."); return; }
-    if (data.session) {
-      recoveryReady = true;
-      button.disabled = false;
-      button.textContent = "Update password";
-      say("Recovery link verified. You can now set your new password.", true);
-    } else {
-      say("This recovery link is invalid, expired, or already used. Request a new password recovery email.");
+
+    if (tokenHash) {
+      if (recoveryType !== "recovery") {
+        say("This link is not a password recovery link. Request a new password recovery email.");
+        return;
+      }
+      verifyPanel.hidden = false;
+      say("Recovery link loaded. Click Verify recovery link to continue.", true);
+      return;
     }
+
+    const { data, error } = await client.auth.getSession();
+    if (error || !data.session) {
+      say("This recovery link is invalid, expired, or already used. Request a new password recovery email.");
+      return;
+    }
+    recoveryReady = true;
+    form.hidden = false;
+    button.disabled = false;
+    say("Recovery link verified. You can now set your new password.", true);
   }
+
+  verifyButton.addEventListener("click", async () => {
+    if (!client || !tokenHash || recoveryType !== "recovery") return;
+    verifyButton.disabled = true;
+    verifyButton.textContent = "Verifying…";
+    const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+    if (error || !data.session) {
+      verifyButton.disabled = false;
+      verifyButton.textContent = "Verify recovery link";
+      say(error?.message || "The recovery link could not be verified. Request a new password recovery email.");
+      return;
+    }
+    recoveryReady = true;
+    verifyPanel.hidden = true;
+    form.hidden = false;
+    button.disabled = false;
+    say("Recovery link verified. You can now set your new password.", true);
+    window.history.replaceState({}, document.title, window.location.pathname);
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!client || !recoveryReady) return;
