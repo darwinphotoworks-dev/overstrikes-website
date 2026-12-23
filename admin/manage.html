@@ -121,6 +121,8 @@ footer{border-top:1px solid var(--line);padding:20px 4vw;color:#756d64;font-size
      <form id="settingsForm">
       <div class="field"><label for="sWhatsapp">WhatsApp number (international format, digits only)</label><input id="sWhatsapp" inputmode="numeric" placeholder="628xxxxxxxxxx"><span class="hint">Used as the contact number for customer enquiries. Do not include +, spaces or dashes.</span></div>
       <div class="grid2"><div class="field"><label for="sEmail">Store contact email</label><input id="sEmail" type="email"></div><div class="field"><label for="sAnnouncement">Announcement bar text</label><input id="sAnnouncement" maxlength="120"></div></div>
+      <div class="grid2"><div class="field"><label for="sHeroTitle">Homepage hero headline</label><input id="sHeroTitle" maxlength="90" placeholder="Fishing is more than a hobby"></div><div class="field"><label for="sHeroSubtitle">Homepage hero subtitle</label><input id="sHeroSubtitle" maxlength="120" placeholder="It’s a lifestyle. Wear your story."></div></div>
+      <div class="grid2"><div class="field"><label for="sHeroImage">Homepage hero image URL</label><input id="sHeroImage" type="url" placeholder="https://…"></div><div class="field"><label for="sStoryImage">About section image URL</label><input id="sStoryImage" type="url" placeholder="https://…"></div></div>
       <div class="field"><label for="sShipping">Shipping / ordering note</label><textarea id="sShipping"></textarea></div>
       <button class="btn" type="submit" id="saveSettings">Save settings</button>
      </form>
@@ -257,15 +259,15 @@ footer{border-top:1px solid var(--line);padding:20px 4vw;color:#756d64;font-size
   const rows=data||[];$("customersTable").innerHTML=rows.length?'<div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Created</th></tr></thead><tbody>'+rows.map(c=>'<tr><td>'+esc(c.full_name)+'</td><td>'+esc(c.email||"—")+'</td><td>'+esc(c.phone||"—")+'</td><td>'+new Date(c.created_at).toLocaleDateString("id-ID")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No customer profiles yet.</div>';
  }
  async function loadSettings(){
-  const {data,error}=await db.from("site_settings").select("*").in("key",["store_whatsapp","store_email","announcement_text","shipping_note"]);
+  const {data,error}=await db.from("site_settings").select("*").in("key",["store_whatsapp","store_email","announcement_text","shipping_note","hero_headline","hero_subtitle","hero_image_url","story_image_url"]);
   if(error){notice("settingsNotice",error.message,"error");return}
   const map={};(data||[]).forEach(x=>map[x.key]=x.value);
-  $("sWhatsapp").value=map.store_whatsapp?.value||"";$("sEmail").value=map.store_email?.value||"";$("sAnnouncement").value=map.announcement_text?.value||"";$("sShipping").value=map.shipping_note?.value||"";
+  $("sWhatsapp").value=map.store_whatsapp?.value||"";$("sEmail").value=map.store_email?.value||"";$("sAnnouncement").value=map.announcement_text?.value||"";$("sShipping").value=map.shipping_note?.value||"";$("sHeroTitle").value=map.hero_headline?.value||"";$("sHeroSubtitle").value=map.hero_subtitle?.value||"";$("sHeroImage").value=map.hero_image_url?.value||"";$("sStoryImage").value=map.story_image_url?.value||"";
  }
  $("settingsForm").addEventListener("submit",async e=>{
   e.preventDefault();const btn=$("saveSettings");btn.disabled=true;
   try{
-   const items=[["store_whatsapp",$("sWhatsapp").value.trim(),true],["store_email",$("sEmail").value.trim(),true],["announcement_text",$("sAnnouncement").value.trim(),true],["shipping_note",$("sShipping").value.trim(),true]];
+   const items=[["store_whatsapp",$("sWhatsapp").value.trim(),true],["store_email",$("sEmail").value.trim(),true],["announcement_text",$("sAnnouncement").value.trim(),true],["shipping_note",$("sShipping").value.trim(),true],["hero_headline",$("sHeroTitle").value.trim(),true],["hero_subtitle",$("sHeroSubtitle").value.trim(),true],["hero_image_url",$("sHeroImage").value.trim(),true],["story_image_url",$("sStoryImage").value.trim(),true]];
    for(const [key,value,is_public] of items){const r=await db.from("site_settings").upsert({key,value:{value},is_public,updated_at:new Date().toISOString()},{onConflict:"key"});if(r.error)throw r.error}
    notice("settingsNotice","Store settings saved.");
   }catch(err){notice("settingsNotice",err.message||"Could not save settings.","error")}
