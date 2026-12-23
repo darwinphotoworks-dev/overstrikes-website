@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171615">
 <meta name="description" content="Discover OVERSTRIKES original graphic tees and fishing-inspired lifestyle apparel. Designed for fishing days, outdoor adventures, and everyday stories.">
-<meta name="robots" content="index,follow,max-image-preview:large">\n<meta name="color-scheme" content="light">\n<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://darwinphotoworks-dev.github.io/overstrikes-website/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OVERSTRIKES">
@@ -130,7 +132,8 @@ let count=0;function addCart(){count++;document.getElementById('cartCount').text
 function openProduct(button){const card=button.closest('.product');const img=card.querySelector('.product-photo img').src;document.getElementById('modalTitle').textContent=card.dataset.name;document.getElementById('modalDesc').textContent=card.dataset.description||'';document.getElementById('modalImage').src=img;document.getElementById('modalPrice').textContent='Rp '+Number(card.dataset.price||0).toLocaleString('id-ID');document.getElementById('productModal').classList.add('open')}function closeProduct(){document.getElementById('productModal').classList.remove('open')}document.getElementById('productModal').addEventListener('click',e=>{if(e.target.id==='productModal')closeProduct()});document.querySelectorAll('.size-picks button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.size-picks button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-let storeWhatsApp='';\nlet storeEmail='';
+let storeWhatsApp='';
+let storeEmail='';
 const SB_URL='https://hoepvznogihfuybvyhfi.supabase.co';
 const SB_KEY='sb_publishable_16DiEQLlA0qbpc-nTwOBLA_RI4l1rC-';
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -150,7 +153,8 @@ async function loadStoreCatalogue(){
   ]);
   if(products.error)throw products.error;
   const settingsMap={};(settings.data||[]).forEach(s=>settingsMap[s.key]=s.value?.value||s.value);
-  storeWhatsApp=settingsMap.store_whatsapp||'';\n  storeEmail=settingsMap.store_email||'';
+  storeWhatsApp=settingsMap.store_whatsapp||'';
+  storeEmail=settingsMap.store_email||'';
   const heroTitle=document.querySelector('.hero h1'),heroSubtitle=document.querySelector('.hero .brush');
   if(settingsMap.hero_headline&&heroTitle)heroTitle.textContent=settingsMap.hero_headline;
   if(settingsMap.hero_subtitle&&heroSubtitle)heroSubtitle.textContent=settingsMap.hero_subtitle;
@@ -191,7 +195,8 @@ function orderProduct(button){const card=button.closest('.product');goWhatsApp(c
 function orderFromModal(){const name=document.getElementById('modalTitle').textContent;const size=document.querySelector('.size-picks button.selected')?.textContent||'';const price=document.getElementById('modalPrice').textContent;goWhatsApp(name,price,size)}
 const searchInput=document.getElementById('catalogSearch');if(searchInput){searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLowerCase();document.querySelectorAll('#productsGrid .product').forEach(p=>{const text=(p.dataset.name+' '+p.dataset.description+' '+p.dataset.type).toLowerCase();p.style.display=text.includes(q)?'':'none'})})}
 document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('contactName').value.trim(),email=document.getElementById('contactEmail').value.trim(),message=document.getElementById('contactMessage').value.trim();const body='Name: '+name+'\nEmail: '+email+'\n\n'+message;if(storeWhatsApp){const url='https://wa.me/'+storeWhatsApp.replace(/\D/g,'')+'?text='+encodeURIComponent('Hello OVERSTRIKES,\n'+body);window.open(url,'_blank','noopener')}else if(storeEmail){window.location.href='mailto:'+encodeURIComponent(storeEmail)+'?subject='+encodeURIComponent('OVERSTRIKES website enquiry')+'&body='+encodeURIComponent(body)}else{showToast('Contact channel is not configured yet. Please message @overstrikes on Instagram.');return}showToast('Your message is ready. Please review and send it in the opened app.');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct()});\nloadStoreCatalogue();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct()});
+loadStoreCatalogue();
 
 const heroBg=document.getElementById('heroBg');let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{heroBg.style.setProperty('--parallax',Math.min(window.scrollY*.22,100)+'px');ticking=false});ticking=true}},{passive:true});
 </script>
