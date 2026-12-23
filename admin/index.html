@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Supabase JS is loaded with a fallback CDN below. -->
 <style>
 :root{--ink:#171615;--panel:#211f1d;--cream:#f4efe6;--muted:#a9a095;--line:#3b3732;--wine:#741d2f;--gold:#d8b982;--green:#91b69a;--red:#e59b9b}
 *{box-sizing:border-box}body{margin:0;background:#141312;color:var(--cream);font-family:"DM Sans",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
@@ -189,7 +189,40 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
     message("You have signed out.", false);
   });
 
-  if (configReady()) {
+  async function loadSupabaseLibrary() {
+    const sources = [
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+      "https://unpkg.com/@supabase/supabase-js@2"
+    ];
+    for (const src of sources) {
+      try {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          const timer = setTimeout(() => {
+            script.remove();
+            reject(new Error("CDN timed out: " + new URL(src).hostname));
+          }, 12000);
+          script.src = src;
+          script.onload = () => { clearTimeout(timer); resolve(); };
+          script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error("CDN blocked: " + new URL(src).hostname)); };
+          document.head.appendChild(script);
+        });
+        if (window.supabase?.createClient) return true;
+      } catch (err) {
+        console.warn("Supabase library source failed:", err.message);
+      }
+    }
+    message("Supabase login library could not be loaded. Check your internet connection or browser content blocker, then refresh this page.");
+    $("loginButton").disabled = true;
+    $("loginButton").style.opacity = ".5";
+    return false;
+  }
+
+  async function startAdmin() {
+    const loaded = await loadSupabaseLibrary();
+    if (!loaded || !configReady()) return;
+    $("loginButton").disabled = false;
+    $("loginButton").style.opacity = "1";
     supabase.auth.getSession().then(async ({ data, error }) => {
       if (error) { showLogin(); message(error.message); return; }
       if (data.session?.user) await verifyAdmin(data.session.user);
@@ -198,6 +231,7 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
       if (!session) showLogin();
     });
   }
+  startAdmin();
 })();
 </script>
 </body>
