@@ -40,6 +40,7 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
       <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required></div>
       <button class="primary" id="loginButton" type="submit">Sign in to admin</button>
     </form>
+    <button class="outline" id="forgotPasswordButton" type="button" style="width:100%;margin-top:12px">Forgot password?</button>
     <div id="loginMessage" class="message" role="status"></div>
     <div class="security">SECURE ACCESS · Administrator permissions are verified against Supabase Auth app metadata and database Row Level Security. This page never asks for a Supabase secret key.</div>
   </div>
@@ -182,6 +183,32 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
       button.disabled = false; button.textContent = "Sign in to admin";
     }
   });
+  $("forgotPasswordButton").addEventListener("click", async () => {
+    if (!supabase) return;
+    const email = $("email").value.trim();
+    if (!email) {
+      message("Enter your administrator email address first.");
+      $("email").focus();
+      return;
+    }
+    const button = $("forgotPasswordButton");
+    button.disabled = true;
+    button.textContent = "Sending recovery email…";
+    message("", false);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://darwinphotoworks-dev.github.io/overstrikes-website/auth-callback.html"
+      });
+      if (error) throw error;
+      message("If this email is registered, a password recovery email will be sent. Check your inbox and spam folder.", false);
+    } catch (error) {
+      message(error.message || "Unable to request password recovery. Please try again.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Forgot password?";
+    }
+  });
+
   $("logoutButton").addEventListener("click", async () => {
     await supabase.auth.signOut();
     showLogin();
