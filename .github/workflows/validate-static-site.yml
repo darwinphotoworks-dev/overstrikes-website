@@ -1,0 +1,54 @@
+name: Validate OVERSTRIKES static pages
+
+on:
+  push:
+    branches:
+      - main
+      - feature/admin-store-manager
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate inline JavaScript syntax
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          files = [
+              Path("index.html"),
+              Path("admin/index.html"),
+              Path("admin/manage.html"),
+              Path("auth-callback.html"),
+          ]
+          output = Path("/tmp/overstrikes-js")
+          output.mkdir(exist_ok=True)
+          count = 0
+          for file in files:
+              if not file.exists():
+                  continue
+              html = file.read_text(encoding="utf-8")
+              for match in re.finditer(r"<script\b([^>]*)>(.*?)</script\s*>", html, re.I | re.S):
+                  attrs, script = match.group(1), match.group(2)
+                  if re.search(r"\bsrc\s*=", attrs, re.I) or "application/ld+json" in attrs.lower():
+                      continue
+                  count += 1
+                  (output / f"page-{count}.js").write_text(script, encoding="utf-8")
+          if count == 0:
+              raise SystemExit("No inline JavaScript blocks found.")
+          print(f"Extracted {count} inline JavaScript blocks.")
+          PY
+          for file in /tmp/overstrikes-js/*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
