@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171615">
+<meta name="robots" content="noindex,nofollow">
+<title>OVERSTRIKES / Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#171615;--panel:#211f1d;--cream:#f4efe6;--muted:#a9a095;--line:#3b3732;--wine:#741d2f;--gold:#d8b982;--green:#91b69a;--red:#e59b9b}
+*{box-sizing:border-box}body{margin:0;background:#141312;color:var(--cream);font-family:"DM Sans",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#111;position:sticky;top:0;z-index:5}.brand{font:900 30px/.8 "Barlow Condensed";letter-spacing:-.04em}.brand small{display:block;font:700 9px "DM Sans";letter-spacing:.25em;color:var(--muted);margin-top:7px}.top-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}.status{display:inline-flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.wrap{max-width:1440px;margin:auto;padding:42px 5vw 70px}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:800}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}.heading h1{font:900 clamp(42px,6vw,68px)/.9 "Barlow Condensed";text-transform:uppercase;margin:10px 0 0}.heading p{color:var(--muted);font-size:12px;line-height:1.6;max-width:350px}
+.login-shell{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:35px 20px;background:radial-gradient(ellipse at 80% 10%,#49212a 0,transparent 38%),#141312}.login-card{width:min(100%,460px);padding:42px;background:#211f1d;border:1px solid #48413a;box-shadow:0 25px 80px #0006}.login-mark{font:900 48px/.8 "Barlow Condensed";letter-spacing:-.04em}.login-mark span{color:var(--gold)}.login-card h1{font:800 29px "Barlow Condensed";text-transform:uppercase;margin:34px 0 7px}.sub{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 25px}.field{margin:17px 0}.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:#c8beb1;margin-bottom:8px}.field input{width:100%;padding:14px 15px;background:#151413;border:1px solid #4a443d;color:#fff;outline:none;border-radius:2px}.field input:focus{border-color:var(--gold)}.primary{width:100%;border:0;background:var(--wine);color:#fff;padding:15px 18px;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800;margin-top:10px}.primary:hover{background:#922c43}.message{font-size:12px;line-height:1.6;margin-top:15px;color:var(--red);min-height:18px}.security{border-top:1px solid var(--line);margin-top:25px;padding-top:17px;font-size:10px;line-height:1.7;color:#8f877d}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:28px}.side{border-right:1px solid var(--line);padding-right:20px}.side-label{font-size:9px;color:#82796f;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin:8px 0 14px}.side a{display:flex;gap:12px;align-items:center;padding:12px 13px;color:#c9c0b5;font-size:12px;border-radius:3px;margin:3px 0}.side a.active,.side a:hover{background:#302a27;color:#fff}.side a.active{border-left:2px solid var(--gold)}.side .ico{width:18px;text-align:center;color:var(--gold);font-size:15px}.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.welcome h2{font:800 32px "Barlow Condensed";text-transform:uppercase;margin:0}.welcome p{font-size:11px;color:var(--muted);margin:5px 0 0}.outline{border:1px solid #5a5147;background:transparent;color:#e8dfd2;padding:10px 14px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat{background:var(--panel);border:1px solid var(--line);padding:20px;min-height:125px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.stat-icon{color:var(--gold);font-size:18px}.stat strong{display:block;font:800 37px "Barlow Condensed";margin-top:12px}.stat small{font-size:10px;color:#8f877d}
+.panel{background:var(--panel);border:1px solid var(--line);margin-top:20px}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h3{font:800 21px "Barlow Condensed";text-transform:uppercase;margin:0}.panel-head span{font-size:10px;color:var(--muted)}.empty{padding:34px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:13px 18px;border-bottom:1px solid #39342f;white-space:nowrap}th{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:#a99e91}td{color:#ddd4c9}.pill{display:inline-block;padding:5px 8px;background:#34302b;color:#d7c39e;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.notice{padding:14px 17px;background:#2b2520;border:1px solid #554633;color:#d8c39e;font-size:11px;line-height:1.6;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size:10px;display:flex;justify-content:space-between}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:175px 1fr}.side{padding-right:10px}}
+@media(max-width:650px){.top{height:66px;padding:0 5vw}.brand{font-size:26px}.top-right .status{display:none}.wrap{padding:30px 5vw 55px}.heading{display:block}.heading p{margin-top:12px}.layout{display:block}.side{display:flex;overflow:auto;border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:22px;gap:5px}.side-label{display:none}.side a{white-space:nowrap;padding:10px}.stats{gap:9px}.stat{padding:15px;min-height:110px}.stat strong{font-size:31px}.welcome{align-items:start;flex-direction:column}.login-card{padding:30px 24px}.login-mark{font-size:42px}footer{display:block;line-height:2}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../" style="color:inherit;text-decoration:none"><div class="brand">OVERSTRIKES<small>ADMIN CONTROL ROOM</small></div></a>
+  <div class="top-right"><span class="status"><i class="dot"></i> STORE SYSTEM</span><span id="topUser">Not signed in</span></div>
+</header>
+
+<section id="loginView" class="login-shell">
+  <div class="login-card">
+    <div class="login-mark">OVER<span>STRIKES</span></div>
+    <h1>Admin sign in</h1>
+    <p class="sub">Sign in with your authorized store administrator account to manage the OVERSTRIKES storefront.</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+      <button class="primary" id="loginButton" type="submit">Sign in to admin</button>
+    </form>
+    <div id="loginMessage" class="message" role="status"></div>
+    <div class="security">SECURE ACCESS · Administrator permissions are verified against Supabase Auth app metadata and database Row Level Security. This page never asks for a Supabase secret key.</div>
+  </div>
+</section>
+
+<section id="dashboardView" class="hidden">
+  <div class="wrap">
+    <div class="heading"><div><div class="eyebrow">OVERSTRIKES / BACK OFFICE</div><h1>Admin dashboard</h1></div><p>Store operations at a glance. Your product and order data is loaded directly from the OVERSTRIKES database.</p></div>
+    <div class="layout">
+      <aside class="side">
+        <div class="side-label">Workspace</div>
+        <a class="active" href="#overview"><span class="ico">▦</span>Overview</a>
+        <a href="#products"><span class="ico">▣</span>Products</a>
+        <a href="#categories"><span class="ico">◇</span>Categories</a>
+        <a href="#orders"><span class="ico">⇄</span>Orders</a>
+        <a href="#customers"><span class="ico">♙</span>Customers</a>
+        <div class="side-label" style="margin-top:22px">Storefront</div>
+        <a href="../" target="_blank" rel="noopener"><span class="ico">↗</span>View website</a>
+        <button id="logoutButton" class="outline" style="width:100%;margin-top:20px">Sign out</button>
+      </aside>
+      <main class="main" id="overview">
+        <div class="welcome"><div><h2>Welcome back, Admin.</h2><p id="welcomeEmail">Your store overview is ready.</p></div><span class="pill">ADMIN ACCESS VERIFIED</span></div>
+        <div class="stats">
+          <article class="stat"><div class="stat-top"><span>Products</span><span class="stat-icon">▣</span></div><strong id="productCount">—</strong><small>Items in catalogue</small></article>
+          <article class="stat"><div class="stat-top"><span>Categories</span><span class="stat-icon">◇</span></div><strong id="categoryCount">—</strong><small>Store categories</small></article>
+          <article class="stat"><div class="stat-top"><span>Orders</span><span class="stat-icon">⇄</span></div><strong id="orderCount">—</strong><small>Orders recorded</small></article>
+          <article class="stat"><div class="stat-top"><span>Customers</span><span class="stat-icon">♙</span></div><strong id="customerCount">—</strong><small>Customer profiles</small></article>
+        </div>
+        <div class="panel" id="products">
+          <div class="panel-head"><h3>Recent products</h3><span id="productStatus">Connected to database</span></div>
+          <div id="productTable" class="empty">Loading product catalogue…</div>
+        </div>
+        <div class="panel" id="orders">
+          <div class="panel-head"><h3>Orders overview</h3><span>Live database count</span></div>
+          <div id="orderSummary" class="empty">Loading order information…</div>
+        </div>
+        <div class="notice" id="dashboardNotice">Admin access is verified. Product editing, image uploads, order processing and storefront settings will be added as the next development phase.</div>
+      </main>
+    </div>
+  </div>
+</section>
+<footer><span>© <span id="year"></span> OVERSTRIKES · ADMIN</span><span>BUILT FOR THE NEXT CAST.</span></footer>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://hoepvznogihfuybvyhfi.supabase.co";
+  // Paste the Supabase Publishable Key (sb_publishable_...) here. Never use a Secret/service_role key.
+  const SUPABASE_PUBLISHABLE_KEY = "PASTE_SUPABASE_PUBLISHABLE_KEY_HERE";
+  const $ = (id) => document.getElementById(id);
+  $("year").textContent = new Date().getFullYear();
+  const loginView = $("loginView"), dashboardView = $("dashboardView");
+  let supabase = null;
+
+  function message(text, isError = true) {
+    $("loginMessage").textContent = text;
+    $("loginMessage").style.color = isError ? "var(--red)" : "var(--green)";
+  }
+  function showLogin() { dashboardView.classList.add("hidden"); loginView.classList.remove("hidden"); $("topUser").textContent = "Not signed in"; }
+  function showDashboard(user) {
+    loginView.classList.add("hidden"); dashboardView.classList.remove("hidden");
+    $("topUser").textContent = user.email || "Administrator";
+    $("welcomeEmail").textContent = user.email || "Authorized administrator";
+  }
+  function configReady() {
+    if (!window.supabase || SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")) {
+      message("Admin setup is not complete. Add your Supabase Publishable Key in this file, save it, then refresh.");
+      $("loginButton").disabled = true;
+      $("loginButton").style.opacity = ".5";
+      return false;
+    }
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    return true;
+  }
+  async function verifyAdmin(user) {
+    if (user?.app_metadata?.role !== "admin") {
+      await supabase.auth.signOut();
+      showLogin();
+      message("This account does not have administrator permission. Please sign in with the authorized admin account.");
+      return false;
+    }
+    showDashboard(user);
+    await loadOverview();
+    return true;
+  }
+  async function countRows(table) {
+    const { count, error } = await supabase.from(table).select("*", { count: "exact", head: true });
+    if (error) throw new Error(table + ": " + error.message);
+    return count ?? 0;
+  }
+  async function loadOverview() {
+    const ids = { products: "productCount", categories: "categoryCount", orders: "orderCount", customers: "customerCount" };
+    const tables = Object.keys(ids);
+    const results = await Promise.allSettled(tables.map(countRows));
+    results.forEach((result, index) => {
+      $(ids[tables[index]]).textContent = result.status === "fulfilled" ? result.value : "!";
+    });
+    const failed = results.filter(x => x.status === "rejected");
+    if (failed.length) $("dashboardNotice").textContent = "Some database summaries could not be loaded. Check table permissions and Supabase RLS policies. " + failed.map(x => x.reason.message).join(" · ");
+    const { data, error } = await supabase.from("products").select("*").order("created_at", { ascending: false }).limit(6);
+    if (error) {
+      $("productStatus").textContent = "Could not load";
+      $("productTable").textContent = "Product list unavailable: " + error.message;
+    } else if (!data || data.length === 0) {
+      $("productStatus").textContent = "No products yet";
+      $("productTable").textContent = "Your catalogue is currently empty. Products can be added in the next admin development phase.";
+    } else {
+      const rows = data.map(p => {
+        const name = p.name || p.title || p.product_name || "Untitled product";
+        const sku = p.sku || p.slug || "—";
+        const status = p.status || (p.is_active ? "Active" : "Draft");
+        return "<tr><td>" + escapeHtml(name) + "</td><td>" + escapeHtml(sku) + "</td><td><span class='pill'>" + escapeHtml(status) + "</span></td></tr>";
+      }).join("");
+      $("productTable").innerHTML = "<div class='table-wrap'><table><thead><tr><th>Product</th><th>SKU / Slug</th><th>Status</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+      $("productStatus").textContent = data.length + " latest records";
+    }
+    const orderCount = $("orderCount").textContent;
+    $("orderSummary").textContent = orderCount === "!" ? "Order summary unavailable. Check database permissions." : orderCount + " order record(s) currently stored. Order management will be enabled in the next phase.";
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+
+  $("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!supabase) return;
+    const button = $("loginButton");
+    button.disabled = true; button.textContent = "Signing in…"; message("", false);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: $("email").value.trim(),
+        password: $("password").value
+      });
+      if (error) throw error;
+      await verifyAdmin(data.user);
+    } catch (error) {
+      message(error.message || "Unable to sign in. Please try again.");
+    } finally {
+      button.disabled = false; button.textContent = "Sign in to admin";
+    }
+  });
+  $("logoutButton").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    showLogin();
+    $("password").value = "";
+    message("You have signed out.", false);
+  });
+
+  if (configReady()) {
+    supabase.auth.getSession().then(async ({ data, error }) => {
+      if (error) { showLogin(); message(error.message); return; }
+      if (data.session?.user) await verifyAdmin(data.session.user);
+    });
+    supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session) showLogin();
+    });
+  }
+})();
+</script>
+</body>
+</html>
