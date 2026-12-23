@@ -129,18 +129,33 @@ async function loadStoreCatalogue(){
   }
   if(!ready)throw new Error('Catalogue is temporarily unavailable. Please refresh the page.');
   const client=window.supabase.createClient(SB_URL,SB_KEY);
-  const [products,settings]=await Promise.all([
+  const [products,settings,categories]=await Promise.all([
    client.from('products').select('id,name,slug,short_description,description,price,compare_at_price,status,is_featured,categories(name,slug),product_images(storage_path,alt_text,is_primary,sort_order)').eq('status','active').order('is_featured',{ascending:false}).order('created_at',{ascending:false}),
-   client.from('site_settings').select('value').eq('key','store_whatsapp').eq('is_public',true).maybeSingle()
+   client.from('site_settings').select('key,value').eq('is_public',true),
+   client.from('categories').select('id,name,slug,image_url').eq('is_active',true).order('sort_order')
   ]);
   if(products.error)throw products.error;
-  storeWhatsApp=settings.data?.value?.value||'';
+  const settingsMap={};(settings.data||[]).forEach(s=>settingsMap[s.key]=s.value?.value||s.value);
+  storeWhatsApp=settingsMap.store_whatsapp||'';
+  const heroTitle=document.querySelector('.hero h1'),heroSubtitle=document.querySelector('.hero .brush');
+  if(settingsMap.hero_headline&&heroTitle)heroTitle.textContent=settingsMap.hero_headline;
+  if(settingsMap.hero_subtitle&&heroSubtitle)heroSubtitle.textContent=settingsMap.hero_subtitle;
+  if(settingsMap.announcement_text)document.querySelector('.announcement span:first-child').textContent=settingsMap.announcement_text;
+  const validImage=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
+  const heroImage=validImage(settingsMap.hero_image_url),storyImage=validImage(settingsMap.story_image_url);
+  if(heroImage)document.getElementById('heroBg').style.backgroundImage='linear-gradient(90deg,rgba(12,13,12,.86) 0%,rgba(12,13,12,.52) 42%,rgba(12,13,12,.06) 100%),url("'+heroImage.replace(/["\\\\]/g,'')+'")';
+  if(storyImage)document.querySelector('.story-image').style.backgroundImage='url("'+storyImage.replace(/["\\\\]/g,'')+'")';
+  const categoryRows=categories.data||[],categoryContainer=document.querySelector('.categories');
+  if(categoryRows.length){
+   categoryContainer.innerHTML=categoryRows.map(cat=>'<a class="category" href="#catalog" data-category="'+safeText(cat.name)+'"><img loading="lazy" src="'+safeText(validImage(cat.image_url)||'assets/collection-fishing.svg')+'" alt="'+safeText(cat.name)+' collection"><strong>'+safeText(cat.name)+'<span>Explore →</span></strong></a>').join('');
+  }
   const rows=products.data||[];
   if(!rows.length){grid.innerHTML='<div style="grid-column:1/-1;padding:38px 18px;text-align:center;background:#e2d8ca;color:#5e554c"><strong style="display:block;font:800 25px Barlow Condensed;margin-bottom:8px">THE NEXT DROP IS COMING</strong><span style="font-size:12px">Our catalogue is being prepared. Follow OVERSTRIKES for the first collection announcement.</span></div>';return}
   const categoryNames=[...new Set(rows.map(p=>p.categories?.name).filter(Boolean))];
   const filters=document.querySelector('.filters');
   filters.innerHTML='<button class="filter active" data-filter="All">All</button>'+categoryNames.map(n=>'<button class="filter" data-filter="'+safeText(n)+'">'+safeText(n)+'</button>').join('');
   filters.addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;filters.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));const val=b.dataset.filter;grid.querySelectorAll('.product').forEach(p=>p.style.display=val==='All'||p.dataset.type===val?'':'none')});
+  categoryContainer.addEventListener('click',e=>{const card=e.target.closest('.category');if(!card)return;const val=card.dataset.category;filters.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===val));grid.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.type===val?'':'none')});
   grid.innerHTML=rows.map(p=>{
    const images=(p.product_images||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
    const img=images.find(x=>x.is_primary)||images[0];
