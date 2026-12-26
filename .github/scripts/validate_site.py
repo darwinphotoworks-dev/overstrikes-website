@@ -105,15 +105,18 @@ if not home.canonical:
     errors.append("index.html: missing canonical URL")
 
 admin_html = (ROOT / "admin/index.html").read_text(encoding="utf-8")
-forgot_button_start = admin_html.find('id="forgotPasswordButton"')
-forgot_button_end = admin_html.find("</button>", forgot_button_start)
-forgot_button_markup = admin_html[forgot_button_start:forgot_button_end] if forgot_button_start >= 0 and forgot_button_end >= 0 else ""
+forgot_button_id_pos = admin_html.find('id="forgotPasswordButton"')
+forgot_button_open = admin_html.rfind("<button", 0, forgot_button_id_pos) if forgot_button_id_pos >= 0 else -1
+forgot_button_end = admin_html.find("</button>", forgot_button_id_pos) if forgot_button_id_pos >= 0 else -1
+forgot_button_markup = admin_html[forgot_button_open:forgot_button_end + len("</button>")] if forgot_button_open >= 0 and forgot_button_end >= 0 else ""
 if not forgot_button_markup or "forgot password?" not in forgot_button_markup.lower():
     errors.append("admin/index.html: missing visible Forgot password button")
 else:
     login_form_end = admin_html.find("</form>", admin_html.find('id="loginForm"'))
-    if login_form_end < 0 or forgot_button_start < login_form_end:
+    if login_form_end < 0 or forgot_button_open < login_form_end:
         errors.append("admin/index.html: Forgot password button must be outside the required login form")
+if '#forgotPasswordButton{display:block' not in admin_html.replace(" ", ""):
+    errors.append("admin/index.html: Forgot password button must have an explicit visible display rule")
 if "resetPasswordForEmail" not in admin_html:
     errors.append("admin/index.html: missing Supabase password recovery request handler")
 if "Recovery unavailable" not in admin_html or "Loading recovery service" not in admin_html:
