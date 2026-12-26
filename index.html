@@ -100,6 +100,146 @@
 .btn,.small-btn,.filter{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
 .btn:hover,.small-btn:hover{transform:translateY(-2px)}
 @media(max-width:650px){.catalog-banner{min-height:210px;padding:28px 7vw}.catalog-stamp{width:82px;height:82px;font-size:11px}.catalog-banner h2{font-size:58px}.hero-bg{background-position:60% center}.hero:before{width:90%}}
+
+/* 2026 VISUAL SYSTEM — editorial outdoor / fishing lifestyle */
+:root{--ink:#171615;--cream:#f4efe6;--paper:#e7dfd3;--wine:#741d2f;--wine2:#9a2b43;--gold:#d5b27d;--max:1440px}
+body{background:var(--cream);letter-spacing:.005em}
+::selection{background:#741d2f;color:#fff}
+:focus-visible{outline:2px solid #d7b783;outline-offset:4px}
+.announcement{min-height:34px;align-items:center;gap:12px;padding-inline:5.5vw;font-size:9px;letter-spacing:.16em}
+.nav{padding-inline:5.5vw;box-shadow:0 8px 25px #00000012}
+.navlinks a{font-size:11px;letter-spacing:.13em}
+.brand{font-size:35px}
+.hero{min-height:710px;height:min(820px,78vw);background:#1b211e}
+.hero-bg{inset:-3% 0;background-image:linear-gradient(90deg,rgba(10,14,13,.9) 0%,rgba(10,14,13,.68) 35%,rgba(10,14,13,.12) 76%,rgba(10,14,13,.05) 100%),url("assets/overstrikes-hero.svg");background-position:center 52%;background-size:cover;transform:translateY(var(--parallax,0px)) scale(1.045)}
+.hero-content{max-width:780px;padding-left:8vw}
+.hero .eyebrow{display:flex;align-items:center;gap:12px;color:#e8c99b;font-size:10px;letter-spacing:.28em}
+.hero .eyebrow:before{content:"";width:38px;height:1px;background:#d5b27d}
+.hero h1{font-size:clamp(72px,9.1vw,132px);line-height:.76;letter-spacing:-.055em;margin:26px 0 23px}
+.hero h1 span{color:#e3c49a}
+.brush{font-size:clamp(18px,2.2vw,27px);color:#f1e7d7;margin-bottom:32px}
+.hero-note{font-size:12px;color:#e6c99e;border-right:1px solid #d5b27d;padding-right:14px}
+.scroll-cue{bottom:28px;font-size:9px;letter-spacing:.24em}
+.btn{min-height:49px;padding:15px 25px;background:var(--wine);border-color:#ffffff32;letter-spacing:.14em}
+.btn:hover{background:#9a2b43;box-shadow:0 14px 28px #0005}
+.benefits{padding:20px 5.5vw;background:#111;border-color:#3d3933}
+.benefit{min-height:42px;gap:12px}
+.benefit span{font-size:21px;color:#d5b27d}
+.benefit b{font-size:12px;letter-spacing:.11em}
+.editorial-strip{overflow:hidden;background:#741d2f;color:#f4eee4;border-bottom:1px solid #ffffff24}
+.editorial-track{display:flex;justify-content:space-around;gap:36px;white-space:nowrap;padding:14px 4vw;font:700 12px "Barlow Condensed";letter-spacing:.22em;text-transform:uppercase}
+.editorial-track span{display:flex;align-items:center;gap:28px}
+.editorial-track i{font-style:normal;color:#e0bd8c;font-size:17px}
+.section{padding:88px 5.5vw}
+.section-head{margin-bottom:34px;gap:30px}
+.kicker{font-size:10px;letter-spacing:.25em}
+.section h2{font-size:clamp(42px,5.2vw,66px);letter-spacing:-.045em}
+.section-head p{max-width:390px;font-size:13px;line-height:1.8}
+.categories{gap:16px}
+.category{height:auto;aspect-ratio:1.55/1;border-radius:4px;background:#252a25;box-shadow:0 10px 24px #2a20151a}
+.category img{filter:brightness(.78) saturate(.82);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.category:hover img{transform:scale(1.07);filter:brightness(.62) saturate(1)}
+.category strong{left:22px;bottom:22px;font-size:31px;letter-spacing:-.02em;text-shadow:0 2px 15px #0008}
+.category strong span{font:700 10px "DM Sans";letter-spacing:.2em;text-transform:uppercase}
+.catalog{padding:76px 5.5vw;background:#ece4d8}
+.catalog-inner{max-width:var(--max)}
+.catalog-banner{min-height:290px;margin-bottom:54px;padding:42px 5vw;border:1px solid #ffffff16;background:radial-gradient(ellipse at 80% 50%,#9b4a4d 0,#542631 34%,#171615 78%)}
+.catalog-banner h2{font-size:clamp(62px,8vw,100px);letter-spacing:-.055em}
+.catalog-banner p{font-size:11px;letter-spacing:.17em}
+.catalog-stamp{width:130px;height:130px;font-size:13px;line-height:1.65;letter-spacing:.14em}
+.catalog-tools{padding:16px 0;border-block:1px solid #d3c8b9}
+.catalog-search{min-width:270px;border-bottom-color:#a99c8c}
+.catalog-search input{font-size:12px}
+.filter{border-radius:2px;padding:10px 16px;font-size:10px;letter-spacing:.12em}
+.products{gap:22px;margin-top:30px}
+.product{min-width:0;background:#f5f0e8;border:1px solid #ded5c8;border-radius:4px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.product:hover{transform:translateY(-5px);box-shadow:0 16px 35px #30271c18}
+.product-photo{height:auto;aspect-ratio:4/4.5;border-radius:0;background:#ded5c8}
+.product-photo img{object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.product-info{padding:16px 16px 18px}
+.product-info h3{font-size:23px;line-height:1.05}
+.product-info p{font-size:11px;line-height:1.6;min-height:34px}
+.price{font-size:14px;margin-top:11px}
+.product-actions{gap:7px}
+.small-btn{min-height:38px;padding:10px 11px;font-size:9px;letter-spacing:.1em}
+.small-btn.outline{border-color:#b7a99a}
+.story{grid-template-columns:1.05fr .95fr;background:#171615}
+.story-image{min-height:520px;background-image:url("assets/overstrikes-story.svg");background-position:center;background-size:cover}
+.story-copy{padding:72px clamp(34px,7vw,100px)}
+.story-copy h2{font-size:clamp(48px,5.5vw,76px);letter-spacing:-.045em}
+.story-copy p{font-size:13px;line-height:1.9}
+.quote{padding:88px 6vw;background:#ded1bf}
+.quote p{font-size:clamp(29px,4.2vw,48px);max-width:900px}
+.contact-section{padding:86px 7vw;gap:8vw;background:#701d30}
+.contact-intro h2{font-size:clamp(54px,6.5vw,84px)}
+.contact-form{border-radius:3px}
+.footer{padding:58px 5.5vw 28px}
+.footer-inner{gap:55px}
+.footer .brand{font-size:34px}
+.footer a.link{transition:color .2s,transform .2s}
+.footer a.link:hover{color:#e0bd8c;transform:translateX(3px)}
+.modal-card{border-radius:4px;overflow:hidden;box-shadow:0 25px 80px #0006}
+.modal-copy h2{font-size:40px}
+@media(max-width:900px){
+ .hero{min-height:660px;height:74vw}
+ .hero-content{padding-left:6vw}
+ .categories{gap:12px}
+ .story-image{min-height:390px}
+ .story-copy{padding:48px 5vw}
+ .products{gap:15px}
+}
+@media(max-width:650px){
+ .announcement{justify-content:center;text-align:center;font-size:8px;min-height:30px}
+ .announcement span:nth-child(2){display:none}
+ .nav{height:68px;padding-inline:5vw}
+ .brand{font-size:28px}
+ .navlinks{top:68px}
+ .hero{height:690px;min-height:0;align-items:end}
+ .hero-bg{background-position:64% center;background-image:linear-gradient(90deg,rgba(10,14,13,.82) 0%,rgba(10,14,13,.48) 60%,rgba(10,14,13,.12) 100%),url("assets/overstrikes-hero.svg")}
+ .hero-content{padding:0 7vw 112px}
+ .hero h1{font-size:clamp(65px,14vw,82px);line-height:.79;margin:20px 0}
+ .hero-note{right:5vw;bottom:30px;font-size:9px}
+ .benefits{padding:14px 4vw;gap:8px}
+ .benefit{padding:4px 5px;gap:8px}
+ .benefit span{font-size:17px}
+ .benefit b{font-size:10px;line-height:1.35}
+ .editorial-track{justify-content:flex-start;gap:28px;padding:12px 5vw;font-size:10px}
+ .section{padding:60px 5vw}
+ .section-head{margin-bottom:24px}
+ .categories{gap:10px}
+ .category{aspect-ratio:1.22/1}
+ .category strong{left:13px;bottom:14px;font-size:23px}
+ .category strong span{font-size:8px;margin-top:7px}
+ .catalog{padding:54px 5vw}
+ .catalog-banner{min-height:220px;padding:28px 7vw;margin-bottom:38px}
+ .catalog-banner h2{font-size:60px}
+ .catalog-stamp{width:82px;height:82px;font-size:9px}
+ .catalog-tools{gap:14px}
+ .catalog-search{width:100%;min-width:0}
+ .filters{width:100%;gap:6px}
+ .filter{padding:9px 11px;font-size:9px}
+ .products{gap:11px}
+ .product-photo{aspect-ratio:4/4.8}
+ .product-info{padding:12px 11px 13px}
+ .product-info h3{font-size:19px}
+ .product-info p{font-size:10px;min-height:44px}
+ .price{font-size:12px}
+ .product-actions{flex-direction:column}
+ .small-btn{width:100%;font-size:9px}
+ .story{grid-template-columns:1fr}
+ .story-image{min-height:300px}
+ .story-copy{padding:45px 7vw}
+ .quote{padding:58px 7vw}
+ .contact-section{padding:58px 6vw;gap:28px}
+ .contact-intro h2{font-size:58px}
+ .contact-form{padding:22px}
+ .footer{padding:44px 5vw 24px}
+ .footer-inner{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .product,.category img,.footer a.link{transition:none!important}
+}
+
 </style>
 </head>
 <body>
