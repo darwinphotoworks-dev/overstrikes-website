@@ -109,8 +109,13 @@ forgot_button_id_pos = admin_html.find('id="forgotPasswordButton"')
 forgot_button_open = admin_html.rfind("<button", 0, forgot_button_id_pos) if forgot_button_id_pos >= 0 else -1
 forgot_button_end = admin_html.find("</button>", forgot_button_id_pos) if forgot_button_id_pos >= 0 else -1
 forgot_button_markup = admin_html[forgot_button_open:forgot_button_end + len("</button>")] if forgot_button_open >= 0 and forgot_button_end >= 0 else ""
-if not forgot_button_markup or "forgot password?" not in forgot_button_markup.lower():
-    errors.append("admin/index.html: missing visible Forgot password button")
+button_text = forgot_button_markup.lower()
+if not forgot_button_markup or not (
+    "forgot password?" in button_text or "loading recovery service" in button_text
+):
+    errors.append("admin/index.html: missing Forgot password recovery control")
+elif "forgot password?" not in admin_html.lower():
+    errors.append("admin/index.html: missing enabled Forgot password button label in recovery initialization")
 else:
     login_form_end = admin_html.find("</form>", admin_html.find('id="loginForm"'))
     if login_form_end < 0 or forgot_button_open < login_form_end:
