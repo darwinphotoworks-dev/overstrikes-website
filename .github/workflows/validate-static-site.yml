@@ -52,3 +52,5 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+      - name: Validate HTML structure and local references
+        run: python .github/scripts/validate_site.py
