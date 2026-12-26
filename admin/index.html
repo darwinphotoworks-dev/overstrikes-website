@@ -12,7 +12,7 @@
 <!-- Supabase JS is loaded with a fallback CDN below. -->
 <style>
 :root{--ink:#171615;--panel:#211f1d;--cream:#f4efe6;--muted:#a9a095;--line:#3b3732;--wine:#741d2f;--gold:#d8b982;--green:#91b69a;--red:#e59b9b}
-*{box-sizing:border-box}body{margin:0;background:#141312;color:var(--cream);font-family:"DM Sans",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#141312;color:var(--cream);font-family:"DM Sans",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}#forgotPasswordButton{display:block;visibility:visible;width:100%;}
 .top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#111;position:sticky;top:0;z-index:5}.brand{font:900 30px/.8 "Barlow Condensed";letter-spacing:-.04em}.brand small{display:block;font:700 9px "DM Sans";letter-spacing:.25em;color:var(--muted);margin-top:7px}.top-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}.status{display:inline-flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
 .wrap{max-width:1440px;margin:auto;padding:42px 5vw 70px}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:800}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}.heading h1{font:900 clamp(42px,6vw,68px)/.9 "Barlow Condensed";text-transform:uppercase;margin:10px 0 0}.heading p{color:var(--muted);font-size:12px;line-height:1.6;max-width:350px}
 .login-shell{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:35px 20px;background:radial-gradient(ellipse at 80% 10%,#49212a 0,transparent 38%),#141312}.login-card{width:min(100%,460px);padding:42px;background:#211f1d;border:1px solid #48413a;box-shadow:0 25px 80px #0006}.login-mark{font:900 48px/.8 "Barlow Condensed";letter-spacing:-.04em}.login-mark span{color:var(--gold)}.login-card h1{font:800 29px "Barlow Condensed";text-transform:uppercase;margin:34px 0 7px}.sub{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 25px}.field{margin:17px 0}.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:#c8beb1;margin-bottom:8px}.field input{width:100%;padding:14px 15px;background:#151413;border:1px solid #4a443d;color:#fff;outline:none;border-radius:2px}.field input:focus{border-color:var(--gold)}.primary{width:100%;border:0;background:var(--wine);color:#fff;padding:15px 18px;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800;margin-top:10px}.primary:hover{background:#922c43}.message{font-size:12px;line-height:1.6;margin-top:15px;color:var(--red);min-height:18px}.security{border-top:1px solid var(--line);margin-top:25px;padding-top:17px;font-size:10px;line-height:1.7;color:#8f877d}
@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
       <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required></div>
       <button class="primary" id="loginButton" type="submit">Sign in to admin</button>
     </form>
-    <button class="outline" id="forgotPasswordButton" type="button" style="width:100%;margin-top:12px">Forgot password?</button>
+    <button class="outline" id="forgotPasswordButton" type="button" style="width:100%;margin-top:12px" aria-describedby="loginMessage" disabled>Loading recovery service…</button>
     <div id="loginMessage" class="message" role="status"></div>
     <div class="security">SECURE ACCESS · Administrator permissions are verified against Supabase Auth app metadata and database Row Level Security. This page never asks for a Supabase secret key.</div>
   </div>
@@ -110,6 +110,8 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
       message("Admin setup is not complete. Add your Supabase Publishable Key in this file, save it, then refresh.");
       $("loginButton").disabled = true;
       $("loginButton").style.opacity = ".5";
+      $("forgotPasswordButton").disabled = true;
+      $("forgotPasswordButton").textContent = "Recovery unavailable";
       return false;
     }
     supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -243,6 +245,8 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
     message("Supabase login library could not be loaded. Check your internet connection or browser content blocker, then refresh this page.");
     $("loginButton").disabled = true;
     $("loginButton").style.opacity = ".5";
+    $("forgotPasswordButton").disabled = true;
+    $("forgotPasswordButton").textContent = "Recovery unavailable";
     return false;
   }
 
@@ -251,6 +255,8 @@ footer{border-top:1px solid var(--line);padding:20px 5vw;color:#756d64;font-size
     if (!loaded || !configReady()) return;
     $("loginButton").disabled = false;
     $("loginButton").style.opacity = "1";
+    $("forgotPasswordButton").disabled = false;
+    $("forgotPasswordButton").textContent = "Forgot password?";
     supabase.auth.getSession().then(async ({ data, error }) => {
       if (error) { showLogin(); message(error.message); return; }
       if (data.session?.user) await verifyAdmin(data.session.user);

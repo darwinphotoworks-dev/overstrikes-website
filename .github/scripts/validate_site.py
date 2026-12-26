@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 import sys
+import re
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = [
@@ -102,6 +103,26 @@ if not home.meta_description:
     errors.append("index.html: missing meta description")
 if not home.canonical:
     errors.append("index.html: missing canonical URL")
+
+admin_html = (ROOT / "admin/index.html").read_text(encoding="utf-8")
+forgot_button_start = admin_html.find('id="forgotPasswordButton"')
+forgot_button_end = admin_html.find("</button>", forgot_button_start)
+forgot_button_markup = admin_html[forgot_button_start:forgot_button_end] if forgot_button_start >= 0 and forgot_button_end >= 0 else ""
+if not forgot_button_markup or "forgot password?" not in forgot_button_markup.lower():
+    errors.append("admin/index.html: missing visible Forgot password button")
+else:
+    login_form_end = admin_html.find("</form>", admin_html.find('id="loginForm"'))
+    if login_form_end < 0 or forgot_button_start < login_form_end:
+        errors.append("admin/index.html: Forgot password button must be outside the required login form")
+if "resetPasswordForEmail" not in admin_html:
+    errors.append("admin/index.html: missing Supabase password recovery request handler")
+if "Recovery unavailable" not in admin_html or "Loading recovery service" not in admin_html:
+    errors.append("admin/index.html: missing recovery-service loading/error feedback")
+
+callback_html = (ROOT / "auth-callback.html").read_text(encoding="utf-8")
+for required in ("token_hash", "verifyOtp", 'type: "recovery"', "updateUser"):
+    if required not in callback_html:
+        errors.append(f"auth-callback.html: missing password recovery step '{required}'")
 
 if errors:
     print("OVERSTRIKES static integrity validation FAILED:")
