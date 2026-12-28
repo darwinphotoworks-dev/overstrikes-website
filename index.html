@@ -314,6 +314,65 @@ body{background:var(--cream);letter-spacing:.005em}
  #collections .category img{width:200%;height:200%}
 }
 
+/* REFERENCE STOREFRONT REDESIGN — full-bleed editorial layout */
+:root{--max:none}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.announcement{padding-inline:clamp(16px,3vw,48px);min-height:36px}
+.nav{padding-inline:clamp(18px,5.5vw,88px);height:76px}
+.hero{width:100%;height:clamp(430px,25.5vw,560px);min-height:430px;max-height:560px}
+.hero-bg{inset:0;background-position:center 48%;transform:none}
+.hero-content{padding:clamp(28px,5vw,76px);max-width:660px}
+.hero h1{font-size:clamp(58px,6.2vw,96px);line-height:.82}
+.hero-note{writing-mode:horizontal-tb;right:4vw;bottom:34px;font-size:clamp(15px,2vw,24px);letter-spacing:.04em}
+.benefits{padding:16px clamp(18px,5vw,78px)}
+.section{width:100%;max-width:none;margin:0;padding:26px clamp(18px,3vw,48px) 34px}
+.section-head{margin-bottom:18px}
+.section h2{font-size:clamp(32px,3vw,46px)}
+.section-head p{display:none}
+.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.category{height:clamp(110px,8vw,150px);border-radius:9px}
+.category img{object-fit:cover}
+.category strong{left:18px;bottom:16px;font-size:clamp(20px,1.8vw,28px);text-shadow:0 2px 10px #000}
+.catalog{width:100%;padding:28px clamp(18px,3vw,48px) 58px;background:#f2eee9}
+.catalog-inner{width:100%;max-width:none;margin:0}
+.catalog-banner{display:none}
+.catalog .section-head{margin:0 0 16px}
+.catalog .section-head p{display:block;font-size:12px;margin:0}
+.catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,14vw,230px);gap:18px;align-items:stretch}
+.catalog-main{min-width:0}
+.catalog-tools{margin-bottom:10px}
+.catalog-search{min-width:180px}
+.filters{gap:6px}
+.filter{padding:8px 12px}
+.products{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px}
+.product-photo{height:auto;aspect-ratio:.82;min-height:150px;border-radius:8px;background:#e9e5e1}
+.product-photo img{object-fit:contain;padding:4px}
+.product-info{padding:9px 2px}
+.product-info h3{font-size:clamp(15px,1.25vw,19px);line-height:1.05}
+.product-info p{font-size:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-size:12px}
+.product-actions{gap:5px;flex-wrap:wrap}
+.small-btn{padding:8px 7px;font-size:9px}
+.community-card{position:relative;min-height:100%;overflow:hidden;border-radius:9px;padding:24px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.9)),url('assets/collection-fishing.svg') center/cover,#191817}
+.community-card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff0c 19px,transparent 20px 38px);pointer-events:none}
+.community-card>*{position:relative}
+.community-mark{position:absolute!important;top:18px;left:18px;font:900 54px/.9 "Barlow Condensed";color:#e7c99b}
+.community-kicker{font-size:9px;letter-spacing:.18em;font-weight:800;color:#e8c99b}
+.community-card h3{font:900 clamp(30px,2.4vw,42px)/.88 "Permanent Marker",cursive;margin:12px 0}
+.community-card p{font-size:11px;line-height:1.6;color:#e8e1d8;margin:0 0 16px}
+.community-card a{display:inline-block;background:#9a263c;padding:10px 15px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.08em}
+.community-card small{font-size:9px;letter-spacing:.2em;margin-top:14px;color:#c9c0b5}
+.story{width:100%}
+@media(max-width:1100px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-layout{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:760px){
+.hero{height:560px;min-height:0}.hero-bg{background-position:58% center}.hero-content{padding:32px 7vw 90px}.hero h1{font-size:clamp(54px,12vw,76px)}.hero-note{right:6vw;bottom:22px;font-size:13px}
+.section{padding:24px 16px 28px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{height:132px}
+.catalog{padding:24px 16px 42px}.catalog-layout{grid-template-columns:1fr}.community-card{min-height:210px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-photo{min-height:0}.product-actions{flex-direction:column}.small-btn{width:100%}
+.catalog-tools{align-items:stretch}.catalog-search{width:100%}.filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}.filter{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:1100px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -330,7 +389,7 @@ body{background:var(--cream);letter-spacing:.005em}
 <a class="category" href="#catalog" data-category="Lifestyle"><img loading="lazy" src="https://cdn.creativeclaw.co/u/57fdd33f/images/98415014-227b-45b0-8c42-412afc4c46c3.jpg" class="photo-lifestyle" alt="Lifestyle collection"><strong>Lifestyle<span>Explore →</span></strong></a>
 <a class="category" href="#catalog" data-category="Classic"><img loading="lazy" src="https://cdn.creativeclaw.co/u/57fdd33f/images/98415014-227b-45b0-8c42-412afc4c46c3.jpg" class="photo-classic" alt="Classic collection"><strong>Classic<span>Explore →</span></strong></a>
 </div></section>
-<section class="catalog" id="catalog"><div class="catalog-inner"><div class="catalog-banner"><div><span class="kicker">PREMIUM FISHING LIFESTYLE APPAREL</span><h2>OUR<br>COLLECTION</h2><p>Built for the next cast. Made for every day.</p></div><span class="catalog-stamp">O / 01<br>OVERSTRIKES</span></div><div class="section-head"><div><div class="kicker">Wear your story</div><h2>New arrivals</h2></div><p>Original graphic apparel for fishing days, road trips, and everyday stories.</p></div><div class="catalog-tools"><label class="catalog-search"><span aria-hidden="true">⌕</span><input id="catalogSearch" type="search" placeholder="Search the collection..." aria-label="Search products"></label><div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Fishing">Fishing</button><button class="filter" data-filter="Lifestyle">Lifestyle</button><button class="filter" data-filter="Outdoor">Outdoor</button><button class="filter" data-filter="Classic">Classic</button></div></div><div class="products" id="productsGrid"><div style="grid-column:1/-1;padding:34px;text-align:center;color:#756d64;font-size:13px">Loading the OVERSTRIKES catalogue…</div></div></div></section>
+<section class="catalog" id="catalog"><div class="catalog-inner"><div class="catalog-banner"><div><span class="kicker">PREMIUM FISHING LIFESTYLE APPAREL</span><h2>OUR<br>COLLECTION</h2><p>Built for the next cast. Made for every day.</p></div><span class="catalog-stamp">O / 01<br>OVERSTRIKES</span></div><div class="section-head"><div><div class="kicker">Wear your story</div><h2>New arrivals</h2></div><p>Original graphic apparel for fishing days, road trips, and everyday stories.</p></div><div class="catalog-layout"><div class="catalog-main"><div class="catalog-tools"><label class="catalog-search"><span aria-hidden="true">⌕</span><input id="catalogSearch" type="search" placeholder="Search the collection..." aria-label="Search products"></label><div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Fishing">Fishing</button><button class="filter" data-filter="Lifestyle">Lifestyle</button><button class="filter" data-filter="Outdoor">Outdoor</button><button class="filter" data-filter="Classic">Classic</button></div></div><div class="products" id="productsGrid"><div style="grid-column:1/-1;padding:34px;text-align:center;color:#756d64;font-size:13px">Loading the OVERSTRIKES catalogue…</div></div></div><aside class="community-card"><div class="community-mark">O.</div><span class="community-kicker">THE OVERSTRIKES CLUB</span><h3>Join Our<br>Community</h3><p>Stay updated with our latest collection, stories, and new drops.</p><a href="https://www.instagram.com/overstrikes/" target="_blank" rel="noopener">FOLLOW US ↗</a><small>@OVERSTRIKES</small></aside></div></div></section>
 <section class="story reveal" id="about"><div class="story-image"></div><div class="story-copy"><div class="kicker" style="color:#d8b77e">More than just apparel</div><h2>About<br>OVERSTRIKES</h2><p>OVERSTRIKES is born from a passion for fishing, adventure, and a free lifestyle. We create original graphic apparel for anglers and explorers — because every cast, every journey, is a story worth wearing.</p><p>More than just apparel. Made for fishing days and everyday life.</p><a class="btn" href="#contact">Join our journey ↗</a></div></section>
 <section class="quote"><p>“Every cast, every journey, every catch — there's always a story worth wearing.”</p><small>OVERSTRIKES · Fishing inspired lifestyle</small></section>
 <section class="contact-section" id="contact"><div class="contact-intro"><div class="kicker">LET'S CONNECT</div><h2>YOUR NEXT STORY<br>STARTS HERE.</h2><p>Questions about a product, sizing, or an upcoming drop? Send the OVERSTRIKES team a message.</p><a class="social-link" href="https://www.instagram.com/overstrikes/" target="_blank" rel="noopener">FOLLOW @OVERSTRIKES ↗</a></div><form class="contact-form" id="contactForm"><label for="contactName">Your name</label><input id="contactName" name="name" autocomplete="name" required maxlength="80" placeholder="Name"><label for="contactEmail">Your email</label><input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="Email address"><label for="contactMessage">Your message</label><textarea id="contactMessage" name="message" required maxlength="1200" rows="4" placeholder="Tell us what you need..."></textarea><button class="btn" type="submit">SEND MESSAGE ↗</button><p class="form-note">Your message will open through the store's configured contact channel. No message is sent without your confirmation.</p></form></section>
@@ -379,7 +438,8 @@ async function loadStoreCatalogue(){
   if(storyImage)document.querySelector('.story-image').style.backgroundImage='url("'+storyImage.replace(/["\\\\]/g,'')+'")';
   const categoryRows=categories.data||[],categoryContainer=document.querySelector('.categories');
   if(categoryRows.length){
-   categoryContainer.innerHTML=categoryRows.map(cat=>'<a class="category" href="#catalog" data-category="'+safeText(cat.name)+'"><img loading="lazy" src="'+safeText(validImage(cat.image_url)||'assets/collection-fishing.svg')+'" alt="'+safeText(cat.name)+' collection"><strong>'+safeText(cat.name)+'<span>Explore →</span></strong></a>').join('');
+   const collectionAsset={fishing:'assets/collection-fishing.svg',outdoor:'assets/collection-outdoor.svg',lifestyle:'assets/collection-lifestyle.svg',classic:'assets/collection-classic.svg',basic:'assets/collection-classic.svg'};
+   categoryContainer.innerHTML=categoryRows.map(cat=>{const key=String(cat.slug||cat.name||'').toLowerCase();const asset=collectionAsset[key]||'assets/collection-fishing.svg';return '<a class="category" href="#catalog" data-category="'+safeText(cat.name)+'"><img loading="lazy" src="'+asset+'" alt="'+safeText(cat.name)+' collection"><strong>'+safeText(cat.name)+'<span>Explore →</span></strong></a>'}).join('');
   }
   const rows=products.data||[];
   if(!rows.length){grid.innerHTML='<div style="grid-column:1/-1;padding:38px 18px;text-align:center;background:#e2d8ca;color:#5e554c"><strong style="display:block;font:800 25px Barlow Condensed;margin-bottom:8px">THE NEXT DROP IS COMING</strong><span style="font-size:12px">Our catalogue is being prepared. Follow OVERSTRIKES for the first collection announcement.</span></div>';return}
