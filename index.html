@@ -14,7 +14,7 @@
 <meta property="og:title" content="OVERSTRIKES — Fishing Inspired Lifestyle Apparel">
 <meta property="og:description" content="Original graphic apparel inspired by fishing, outdoor adventures, and everyday life. Wear your story.">
 <meta property="og:url" content="https://darwinphotoworks-dev.github.io/overstrikes-website/">
-<meta property="og:image" content="https://darwinphotoworks-dev.github.io/overstrikes-website/assets/overstrikes-hero.svg">
+<meta property="og:image" content="https://cdn.creativeclaw.co/u/57fdd33f/images/da9e09ad-cea5-4d62-8f15-ae081826134a.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OVERSTRIKES — Fishing Inspired Lifestyle Apparel">
 <meta name="twitter:description" content="Original graphic apparel inspired by fishing, outdoor adventures, and everyday life.">
@@ -238,6 +238,57 @@ body{background:var(--cream);letter-spacing:.005em}
 }
 @media(prefers-reduced-motion:reduce){
  .product,.category img,.footer a.link{transition:none!important}
+}
+
+
+/* OVERSTRIKES photo-led visual system — aligned to the approved storefront reference */
+.hero{min-height:650px;height:min(780px,76vw);background:#101714}
+.hero-bg{
+ background-image:linear-gradient(90deg,rgba(8,14,12,.88) 0%,rgba(8,14,12,.62) 39%,rgba(8,14,12,.12) 76%,rgba(8,14,12,.04) 100%),linear-gradient(0deg,rgba(7,12,10,.38),transparent 44%),url("https://cdn.creativeclaw.co/u/57fdd33f/images/da9e09ad-cea5-4d62-8f15-ae081826134a.jpg");
+ background-position:center center;background-size:cover;transform:scale(1.015)
+}
+.hero h1{font-family:"Permanent Marker",cursive;font-weight:400;font-size:clamp(48px,7vw,92px);line-height:.98;letter-spacing:-.045em;text-shadow:0 3px 24px rgba(0,0,0,.24);max-width:760px}
+.hero h1 span{color:#d9b47a}
+.hero-content{max-width:900px;padding-left:7.2vw}
+.hero .eyebrow{letter-spacing:.28em}
+.hero-note{right:4.5vw;bottom:54px;color:#f0d7ae;writing-mode:vertical-rl;letter-spacing:.2em}
+.category{height:220px;border-radius:2px;background-image:url("https://cdn.creativeclaw.co/u/57fdd33f/images/98415014-227b-45b0-8c42-412afc4c46c3.jpg");background-size:200% 200%;background-repeat:no-repeat;box-shadow:0 12px 28px rgba(27,22,18,.12);isolation:isolate}
+.category:nth-child(1){background-position:0 0}
+.category:nth-child(2){background-position:100% 0}
+.category:nth-child(3){background-position:0 100%}
+.category:nth-child(4){background-position:100% 100%}
+.category img{display:none}
+.category:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,13,12,.78),rgba(9,13,12,.04) 78%);z-index:-0;transition:background .3s}
+.category:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(27,22,18,.2)}
+.category strong{z-index:1;left:22px;bottom:20px;font-size:31px;text-shadow:0 2px 12px #0008}
+.category strong span{font-size:10px;letter-spacing:.2em}
+.section-head{align-items:end}
+.section-head h2{letter-spacing:-.025em}
+.catalog{background:#eee7dc}
+.catalog-banner{min-height:280px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(40,24,24,.12);background:radial-gradient(ellipse at 72% 42%,rgba(160,75,78,.9),rgba(91,35,46,.84) 38%,rgba(20,22,20,.98) 100%),linear-gradient(135deg,#151918,#6b2836)}
+.catalog-banner:after{opacity:.12}
+.product-photo{background:#f7f3ed;border:1px solid #e6ddd1}
+.product{background:#fbf9f5;box-shadow:0 10px 28px rgba(38,29,22,.07);transition:transform .28s,box-shadow .28s}
+.product:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(38,29,22,.14)}
+.story-image{background-image:linear-gradient(0deg,rgba(10,15,13,.12),rgba(10,15,13,.12)),url("https://cdn.creativeclaw.co/u/57fdd33f/images/da9e09ad-cea5-4d62-8f15-ae081826134a.jpg");background-position:68% center;background-size:cover}
+@media(max-width:900px){
+ .hero{height:690px;min-height:0}
+ .hero h1{font-size:clamp(48px,9vw,76px)}
+ .category{height:190px}
+}
+@media(max-width:650px){
+ .hero{height:690px;min-height:0}
+ .hero-bg{background-position:62% center;background-image:linear-gradient(90deg,rgba(8,14,12,.84),rgba(8,14,12,.42) 65%,rgba(8,14,12,.18)),linear-gradient(0deg,rgba(7,12,10,.42),transparent 50%),url("https://cdn.creativeclaw.co/u/57fdd33f/images/da9e09ad-cea5-4d62-8f15-ae081826134a.jpg")}
+ .hero-content{padding:0 6vw 105px}
+ .hero h1{font-size:clamp(46px,12vw,66px);line-height:1}
+ .hero-note{display:none}
+ .categories{gap:10px}
+ .category{height:150px}
+ .category strong{left:13px;bottom:14px;font-size:25px}
+ .catalog{padding:48px 4vw}
+ .catalog-banner{min-height:205px;padding:26px 6vw}
+ .catalog-stamp{width:82px;height:82px;font-size:10px}
+ .story-image{min-height:280px;background-position:70% center}
 }
 
 </style>
