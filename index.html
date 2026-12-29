@@ -373,6 +373,29 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 }
 @media(min-width:761px) and (max-width:1100px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+/* FULLSCREEN HOMEPAGE HERO — make the opening visual fill the first viewport */
+.hero{
+  width:100%;
+  height:calc(100svh - 116px);
+  min-height:640px;
+  max-height:none;
+}
+.hero-bg{
+  inset:0;
+  background-position:center 48%;
+  background-size:cover;
+  transform:none;
+}
+.hero-content{padding-left:8vw;max-width:820px}
+@media(max-width:900px){
+  .hero{height:calc(100svh - 116px);min-height:620px}
+}
+@media(max-width:650px){
+  .hero{height:calc(100svh - 100px);min-height:600px}
+  .hero-bg{background-position:62% center}
+  .hero-content{padding:0 7vw 105px}
+}
 </style>
 </head>
 <body>
