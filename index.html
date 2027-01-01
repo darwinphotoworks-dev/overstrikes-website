@@ -396,15 +396,79 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .hero-bg{background-position:62% center}
   .hero-content{padding:0 7vw 105px}
 }
+
+/* CINEMATIC EXPERIENCE — approved OVERSTRIKES direction */
+:root{--hero-height:calc(100svh - 112px);--wine:#741d2f;--gold:#dfc18f}
+html{scroll-padding-top:82px}
+.announcement{height:36px;display:flex;align-items:center;justify-content:space-between;padding-inline:clamp(18px,5.5vw,88px);font-size:10px;letter-spacing:.08em;text-transform:none}
+.announcement span:first-child{font-weight:800}
+.nav{height:76px;position:sticky;top:0;transition:height .35s,background .35s,box-shadow .35s;backdrop-filter:blur(14px)}
+.nav.is-scrolled{height:66px;background:rgba(12,12,12,.96);box-shadow:0 12px 35px #0003}
+.navlinks a{font-size:13px;letter-spacing:0;text-transform:none}
+.navlinks a:after{height:3px;bottom:19px}
+.brand{font-size:36px}
+.hero{height:var(--hero-height)!important;min-height:620px!important;max-height:none!important;isolation:isolate;align-items:center}
+.hero-bg{inset:-7% 0!important;background-image:linear-gradient(90deg,rgba(7,10,9,.82) 0%,rgba(7,10,9,.55) 38%,rgba(7,10,9,.12) 72%,rgba(7,10,9,.1) 100%),linear-gradient(0deg,rgba(0,0,0,.36),transparent 38%),url("https://cdn.creativeclaw.co/u/57fdd33f/images/da9e09ad-cea5-4d62-8f15-ae081826134a.jpg")!important;background-position:center 48%!important;background-size:cover!important;transform:scale(1.08);will-change:transform;transition:filter .5s}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.24;background:repeating-linear-gradient(118deg,transparent 0 80px,#fff 81px,transparent 83px 190px);mask-image:linear-gradient(90deg,#000,transparent 52%)}
+.hero:after{z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.48),transparent 35%)}
+.hero-content{z-index:3;max-width:850px;padding:4vw 7.5vw}
+.hero .eyebrow{font-size:11px;letter-spacing:.28em;color:#e8c99b}
+.hero h1{font-size:clamp(68px,9vw,132px)!important;line-height:.77!important;letter-spacing:-.055em!important;margin:24px 0 22px;text-wrap:balance;text-shadow:0 8px 35px #0008}
+.hero h1 span{color:#e3c08b}
+.hero .brush{font-size:clamp(20px,2.5vw,34px);margin:4px 0 30px;max-width:620px}
+.hero .btn{padding:17px 28px;font-size:12px;letter-spacing:.14em;border-radius:2px;box-shadow:0 12px 34px #0004}
+.hero-note{z-index:3;right:5vw;bottom:45%;transform:translateY(50%);writing-mode:vertical-rl;border-right:1px solid #e2c18b;padding:0 13px 0 0;color:#f1e8da;font-size:11px;letter-spacing:.22em}
+.scroll-cue{z-index:3;bottom:24px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.24em;gap:15px}
+.scroll-cue b{width:28px;height:28px;border:1px solid #ffffff80;border-radius:50%;display:grid;place-items:center;font-size:16px;animation:cue-bob 1.8s ease-in-out infinite}
+@keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.benefits{padding-block:21px}
+.benefit{transition:transform .3s,color .3s}
+.benefit:hover{transform:translateY(-3px)}
+.section.reveal,.story.reveal{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.category{border-radius:8px;isolation:isolate}
+.category:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#000a,transparent 70%);pointer-events:none}
+.category img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.category:hover img{transform:scale(1.09);filter:brightness(.62) saturate(1.1)}
+.product-photo{transition:transform .4s,box-shadow .4s}
+.product:hover .product-photo{transform:translateY(-5px);box-shadow:0 18px 36px #261a1420}
+.btn,.small-btn,.category,.product{will-change:transform}
+.story-image{position:relative;overflow:hidden}
+.story-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#17161555)}
+.quote{position:relative;overflow:hidden}
+.quote:before,.quote:after{content:"";position:absolute;width:180px;height:1px;background:#8b263b;top:50%;opacity:.55}
+.quote:before{left:0;transform:rotate(-35deg)}.quote:after{right:0;transform:rotate(35deg)}
+@media(max-width:900px){.hero{height:calc(100svh - 112px)!important;min-height:590px!important}.hero-note{right:4vw;font-size:9px}}
+@media(max-width:650px){
+ .announcement{height:34px;padding-inline:4vw;font-size:8px;letter-spacing:.03em}
+ .announcement span:last-child{display:none}
+ .nav{height:66px;padding-inline:5vw}
+ .nav.is-scrolled{height:60px}
+ .brand{font-size:28px}
+ .navlinks{top:66px}
+ .hero{height:calc(100svh - 100px)!important;min-height:590px!important;align-items:flex-end}
+ .hero-bg{background-position:60% center!important;inset:-2% 0!important}
+ .hero-content{padding:0 7vw 105px}
+ .hero .eyebrow{font-size:9px;letter-spacing:.2em}
+ .hero h1{font-size:clamp(58px,14vw,78px)!important;line-height:.8!important;margin:18px 0}
+ .hero .brush{font-size:19px;margin-bottom:22px}
+ .hero-note{writing-mode:horizontal-tb;right:7vw;bottom:76px;transform:none;border:0;padding:0;font-size:9px;letter-spacing:.12em}
+ .scroll-cue{left:7vw;bottom:23px;transform:none}
+ .quote:before,.quote:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .scroll-cue b{animation:none}
+ .hero-bg{transform:none!important}
+}
+
 </style>
 </head>
 <body>
-<div class="announcement"><span>✦ FREE SHIPPING MIN. 300K</span><span>FISHING INSPIRED LIFESTYLE</span><span>FOLLOW US · INSTAGRAM / TIKTOK</span></div>
+<div class="announcement"><span>↗ FREE SHIPPING MIN. 300K</span><span>FISHING INSPIRED LIFESTYLE</span><span>FOLLOW US · INSTAGRAM / TIKTOK</span></div>
 <header class="nav"><a class="brand" href="#home">OVERSTRIKES<small>FINE CAST · FISHING LIFESTYLE</small></a>
-<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#catalog">Catalog</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#catalog">Shop</a><a href="#collections">Collection</a><a href="#catalog">New Arrival</a><a href="#about">About</a></nav>
 <div class="navtools"><button class="iconbtn" aria-label="Search" onclick="document.querySelector('#catalog').scrollIntoView()">⌕</button><a class="iconbtn" aria-label="Contact" href="#contact">✉</a><button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button></div></header>
 <main>
-<section class="hero" id="home"><div class="hero-bg" id="heroBg"></div><div class="hero-content"><div class="eyebrow">FISHING LIFESTYLE APPAREL</div><h1>Fishing<br>is more<br><span>than a hobby.</span></h1><div class="brush">It's a lifestyle. Wear your story.</div><br><a class="btn" href="#catalog">Explore collection <b>↗</b></a></div><div class="hero-note">PREMIUM FISHING LIFESTYLE APPAREL</div><a class="scroll-cue" href="#collections" aria-label="Scroll to explore collections"><span>SCROLL TO EXPLORE</span><b>↓</b></a></section>
+<section class="hero" id="home"><div class="hero-bg" id="heroBg"></div><div class="hero-content"><div class="eyebrow">FISHING LIFESTYLE APPAREL</div><h1>Fishing<br>is more<br><span>than a hobby.</span></h1><div class="brush">It's a lifestyle. Wear your story.</div><br><a class="btn" href="#catalog">Explore collection <b>↗</b></a></div><div class="hero-note">CAST YOUR OWN STORY · OVERSTRIKES</div><a class="scroll-cue" href="#collections" aria-label="Scroll to explore collections"><span>SCROLL TO EXPLORE</span><b>↓</b></a></section>
 <div class="benefits"><div class="benefit"><span>✧</span><b>Original design by Overstrikes</b></div><div class="benefit"><span>◈</span><b>Soft & breathable cotton</b></div><div class="benefit"><span>♧</span><b>Premium quality DTG print</b></div><div class="benefit"><span>➤</span><b>Fast shipping Indonesia</b></div></div>
 <section class="section reveal" id="collections"><div class="section-head"><div><div class="kicker">Find your kind of adventure</div><h2>Explore collections</h2></div><p>Inspired by the water, the wild, and the stories we bring home. Find the style that feels like you.</p></div><div class="categories">
 <a class="category" href="#catalog" data-category="Fishing"><img loading="lazy" src="https://cdn.creativeclaw.co/u/57fdd33f/images/98415014-227b-45b0-8c42-412afc4c46c3.jpg" class="photo-fishing" alt="Fishing collection"><strong>Fishing<span>Explore →</span></strong></a>
@@ -497,4 +561,30 @@ loadStoreCatalogue();
 
 const heroBg=document.getElementById('heroBg');let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{heroBg.style.setProperty('--parallax',Math.min(window.scrollY*.22,100)+'px');ticking=false});ticking=true}},{passive:true});
 </script>
+
+<script>
+/* Cinematic scroll behavior: restrained parallax + compact navigation */
+(()=>{
+ const hero=document.querySelector('.hero');
+ const bg=document.getElementById('heroBg');
+ const nav=document.querySelector('.nav');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let ticking=false;
+ const update=()=>{
+   const y=window.scrollY||0;
+   if(nav) nav.classList.toggle('is-scrolled',y>24);
+   if(!reduce&&hero&&bg){
+     const rect=hero.getBoundingClientRect();
+     if(rect.bottom>0&&rect.top<window.innerHeight){
+       const offset=Math.max(-34,Math.min(34,-rect.top*.11));
+       bg.style.transform='translate3d(0,'+offset+'px,0) scale(1.08)';
+     }
+   }
+   ticking=false;
+ };
+ window.addEventListener('scroll',()=>{if(!ticking){window.requestAnimationFrame(update);ticking=true}},{passive:true});
+ update();
+})();
+</script>
+
 </body></html>
