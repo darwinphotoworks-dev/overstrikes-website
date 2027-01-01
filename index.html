@@ -660,11 +660,11 @@ document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDe
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct()});
 loadStoreCatalogue();
 
-const heroBg=document.getElementById('heroBg');let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{heroBg.style.setProperty('--parallax',Math.min(window.scrollY*.22,100)+'px');ticking=false});ticking=true}},{passive:true});
+
 </script>
 
 <script>
-/* Cinematic scroll behavior: restrained parallax + compact navigation */
+/* OVERSTRIKES: single scroll controller for cinematic hero parallax */
 (()=>{
  const hero=document.querySelector('.hero');
  const bg=document.getElementById('heroBg');
@@ -672,18 +672,22 @@ const heroBg=document.getElementById('heroBg');let ticking=false;window.addEvent
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let ticking=false;
  const update=()=>{
-   const y=window.scrollY||0;
+   const y=window.scrollY||window.pageYOffset||0;
    if(nav) nav.classList.toggle('is-scrolled',y>24);
-   if(!reduce&&hero&&bg){
+   if(hero&&bg&&!reduce){
      const rect=hero.getBoundingClientRect();
      if(rect.bottom>0&&rect.top<window.innerHeight){
-       const offset=Math.max(-34,Math.min(34,-rect.top*.11));
-       bg.style.transform='translate3d(0,'+offset+'px,0) scale(1.08)';
+       /* Background travels at a slower rate than the page content. */
+       const progress=Math.max(0,Math.min(1,(0-rect.top)/(hero.offsetHeight||1)));
+       const offset=progress*64;
+       bg.style.transform='translate3d(0,'+offset.toFixed(1)+'px,0) scale(1.10)';
      }
    }
    ticking=false;
  };
- window.addEventListener('scroll',()=>{if(!ticking){window.requestAnimationFrame(update);ticking=true}},{passive:true});
+ const onScroll=()=>{if(!ticking){window.requestAnimationFrame(update);ticking=true}};
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll,{passive:true});
  update();
 })();
 </script>
