@@ -460,6 +460,107 @@ html{scroll-padding-top:82px}
  .hero-bg{transform:none!important}
 }
 
+
+/* FINAL CSS PASS — consistent viewport, hierarchy and responsive spacing */
+:root{--header-total:116px;--header-mobile:100px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{overflow-x:hidden}
+.announcement{height:34px;min-height:34px;padding:0 clamp(16px,5.5vw,88px);line-height:1;box-sizing:border-box}
+.nav{height:82px;min-height:82px;box-sizing:border-box;z-index:30}
+.nav.is-scrolled{height:70px;min-height:70px}
+.brand{white-space:nowrap}
+.navlinks{gap:clamp(14px,2.2vw,32px)}
+.navlinks a{white-space:nowrap}
+.navtools{flex-shrink:0}
+.hero{
+ height:calc(100svh - var(--header-total))!important;
+ min-height:min(620px,calc(100svh - var(--header-total)))!important;
+ max-height:none!important;
+ overflow:hidden;
+ align-items:center;
+}
+.hero-bg{
+ inset:-5% 0!important;
+ background-position:center 48%!important;
+ background-size:cover!important;
+ transform:translate3d(0,0,0) scale(1.07);
+ transition:none;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ z-index:1;
+ inset:0;
+ pointer-events:none;
+ opacity:1;
+ background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 48%),radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.25) 100%);
+}
+.hero:after{z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 45%)}
+.hero-content{width:min(820px,76vw);padding:clamp(32px,5vw,76px) 0 clamp(50px,6vw,90px) 7.5vw}
+.hero h1{max-width:760px;font-size:clamp(64px,8.8vw,126px)!important;line-height:.79!important;letter-spacing:-.052em!important}
+.hero .brush{display:inline-block;max-width:580px;line-height:1.12}
+.hero-note{right:5vw;bottom:50%;transform:translateY(50%);max-height:65%;font-size:10px}
+.scroll-cue{bottom:20px;z-index:4}
+.benefits{position:relative;z-index:2;grid-template-columns:repeat(4,minmax(0,1fr));padding:18px clamp(16px,5.5vw,88px)}
+.benefit{min-width:0}
+.benefit b{line-height:1.35}
+.section,.catalog{scroll-margin-top:80px}
+.category{min-width:0}
+.category img{display:block}
+.product{min-width:0}
+.product-photo img{display:block}
+.story{overflow:hidden}
+.story-image{min-width:0}
+.contact-section{scroll-margin-top:80px}
+@media(max-width:1000px){
+ .nav{padding-inline:4vw}
+ .navlinks{gap:14px}
+ .navlinks a{font-size:10px}
+ .brand{font-size:30px}
+ .hero-content{width:78vw}
+ .hero-note{right:3vw}
+}
+@media(max-width:760px){
+ :root{--header-total:100px}
+ .announcement{height:34px;min-height:34px;padding-inline:4vw;font-size:8px}
+ .nav{height:66px;min-height:66px;padding-inline:4vw}
+ .nav.is-scrolled{height:60px;min-height:60px}
+ .brand{font-size:27px}
+ .navlinks{top:66px;z-index:35}
+ .hero{
+  height:calc(100svh - var(--header-mobile))!important;
+  min-height:min(570px,calc(100svh - var(--header-mobile)))!important;
+  align-items:flex-end;
+ }
+ .hero-bg{inset:-2% 0!important;background-position:62% center!important}
+ .hero:before{background:linear-gradient(0deg,rgba(0,0,0,.66),rgba(0,0,0,.08) 75%),linear-gradient(90deg,rgba(0,0,0,.18),transparent)}
+ .hero-content{width:100%;max-width:620px;padding:0 7vw 104px}
+ .hero .eyebrow{font-size:9px;letter-spacing:.2em}
+ .hero h1{font-size:clamp(54px,12.8vw,78px)!important;line-height:.82!important;margin:17px 0}
+ .hero .brush{font-size:clamp(17px,4.5vw,21px);margin:0 0 22px}
+ .hero .btn{min-height:46px;padding:13px 19px;font-size:10px}
+ .hero-note{writing-mode:horizontal-tb;right:7vw;bottom:72px;max-height:none;transform:none;border:0;padding:0;font-size:8px;letter-spacing:.12em}
+ .scroll-cue{left:7vw;bottom:19px;transform:none;gap:9px;font-size:8px}
+ .scroll-cue b{width:25px;height:25px}
+ .benefits{padding:13px 4vw;gap:7px 4px}
+ .benefit{justify-content:flex-start;padding:5px 7px;gap:8px}
+ .benefit span{font-size:18px}
+ .benefit b{font-size:10px;letter-spacing:.04em}
+}
+@media(max-width:390px){
+ .brand{font-size:24px}
+ .navtools{gap:7px}
+ .hero h1{font-size:53px!important}
+ .hero-content{padding-bottom:100px}
+ .hero-note{font-size:7px}
+ .benefit b{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .scroll-cue b{animation:none}
+ .hero-bg{transform:none!important}
+}
+
 </style>
 </head>
 <body>
