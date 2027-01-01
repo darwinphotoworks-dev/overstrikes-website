@@ -581,6 +581,47 @@ body{overflow-x:hidden}
  .hero-note{z-index:4}
 }
 
+
+/* MOBILE HERO FINAL OVERRIDE — preserve the complete source image */
+@media (max-width:760px){
+  .hero{
+    height:auto!important;
+    min-height:0!important;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-end;
+    padding-top:clamp(205px,68vw,310px);
+    background:#101714;
+  }
+  .hero-bg{
+    inset:0 0 auto 0!important;
+    height:clamp(205px,68vw,310px)!important;
+    width:100%;
+    background-size:100% auto!important;
+    background-position:center top!important;
+    background-repeat:no-repeat!important;
+    transform:none!important;
+  }
+  .hero-content{
+    width:100%;
+    max-width:none;
+    padding:28px 7vw 92px!important;
+    background:linear-gradient(180deg,rgba(16,23,20,0) 0%,#101714 18%,#101714 100%);
+  }
+  .hero h1{max-width:100%;overflow-wrap:anywhere}
+  .hero:after{
+    background:linear-gradient(180deg,transparent 0%,rgba(16,23,20,.08) 48%,#101714 100%);
+  }
+  .hero-note{display:none}
+}
+@media (max-width:380px){
+  .hero{padding-top:clamp(190px,68vw,250px)}
+  .hero-bg{height:clamp(190px,68vw,250px)!important}
+  .hero-content{padding-inline:6vw!important}
+  .hero h1{font-size:clamp(42px,11.5vw,54px)}
+}
+
 </style>
 </head>
 <body>
