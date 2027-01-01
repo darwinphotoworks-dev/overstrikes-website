@@ -622,6 +622,94 @@ body{overflow-x:hidden}
   .hero h1{font-size:clamp(42px,11.5vw,54px)}
 }
 
+
+/* MOBILE HERO — unified cinematic image and overlaid copy */
+@media (max-width:760px){
+  .hero{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:stretch;
+    height:calc(100svh - 100px)!important;
+    min-height:640px!important;
+    max-height:820px!important;
+    padding:0!important;
+    overflow:hidden;
+    background:#101714!important;
+    isolation:isolate;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0!important;
+    width:100%;
+    height:100%!important;
+    background-size:cover!important;
+    background-position:center 42%!important;
+    background-repeat:no-repeat!important;
+    transform:none!important;
+    filter:saturate(.88);
+  }
+  .hero:before{
+    content:"";
+    position:absolute;
+    z-index:1;
+    inset:0;
+    pointer-events:none;
+    opacity:1;
+    background:
+      linear-gradient(180deg,rgba(8,13,12,.08) 0%,rgba(8,13,12,.02) 25%,rgba(8,13,12,.25) 48%,rgba(8,13,12,.88) 76%,#101714 100%),
+      linear-gradient(90deg,rgba(8,13,12,.28),transparent 78%);
+  }
+  .hero:after{
+    z-index:1;
+    background:linear-gradient(0deg,rgba(0,0,0,.26),transparent 34%)!important;
+  }
+  .hero-content{
+    position:relative;
+    z-index:3;
+    width:100%;
+    max-width:620px;
+    padding:0 7vw 105px!important;
+    background:none!important;
+    text-shadow:0 2px 18px rgba(0,0,0,.3);
+  }
+  .hero .eyebrow{font-size:9px;letter-spacing:.2em}
+  .hero h1{
+    max-width:100%;
+    font-size:clamp(54px,12.8vw,78px)!important;
+    line-height:.82!important;
+    margin:17px 0;
+    overflow-wrap:normal;
+  }
+  .hero .brush{font-size:clamp(17px,4.5vw,21px);margin:0 0 22px}
+  .hero .btn{min-height:46px;padding:13px 19px;font-size:10px}
+  .hero-note{
+    display:block!important;
+    z-index:4;
+    writing-mode:horizontal-tb;
+    right:7vw;
+    bottom:72px;
+    max-height:none;
+    transform:none;
+    border:0;
+    padding:0;
+    font-size:8px;
+    letter-spacing:.12em;
+  }
+  .scroll-cue{left:7vw;bottom:19px;transform:none;z-index:4}
+  .scroll-cue b{width:25px;height:25px}
+}
+@media(max-width:390px){
+  .hero{min-height:610px!important}
+  .hero-content{padding-inline:6vw!important;padding-bottom:100px!important}
+  .hero h1{font-size:clamp(48px,12.5vw,54px)!important}
+  .hero-note{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-bg{transform:none!important}
+}
+
 </style>
 </head>
 <body>
