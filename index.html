@@ -353,15 +353,19 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .price{font-size:12px}
 .product-actions{gap:5px;flex-wrap:wrap}
 .small-btn{padding:8px 7px;font-size:9px}
-.community-card{position:relative;min-height:100%;overflow:hidden;border-radius:9px;padding:24px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.9)),url('assets/collection-fishing.svg') center/cover,#191817}
-.community-card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff0c 19px,transparent 20px 38px);pointer-events:none}
+.community-card{position:relative;min-height:100%;overflow:hidden;border-radius:3px;padding:26px 22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(8,10,10,.06) 0%,rgba(8,10,10,.18) 32%,rgba(8,10,10,.92) 100%),url("https://cdn.creativeclaw.co/u/57fdd33f/images/da9e09ad-cea5-4d62-8f15-ae081826134a.jpg") center/cover,#191817;isolation:isolate}
+.community-card:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff55;pointer-events:none;z-index:-1}
+.community-card:after{content:"FIELD NOTES / COMMUNITY";position:absolute;top:25px;right:22px;color:#fff;font-size:8px;letter-spacing:.2em;font-weight:800;writing-mode:vertical-rl;opacity:.8}
 .community-card>*{position:relative}
-.community-mark{position:absolute!important;top:18px;left:18px;font:900 54px/.9 "Barlow Condensed";color:#e7c99b}
-.community-kicker{font-size:9px;letter-spacing:.18em;font-weight:800;color:#e8c99b}
-.community-card h3{font:900 clamp(30px,2.4vw,42px)/.88 "Permanent Marker",cursive;margin:12px 0}
-.community-card p{font-size:11px;line-height:1.6;color:#e8e1d8;margin:0 0 16px}
-.community-card a{display:inline-block;background:#9a263c;padding:10px 15px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.08em}
-.community-card small{font-size:9px;letter-spacing:.2em;margin-top:14px;color:#c9c0b5}
+.community-mark{position:absolute!important;top:23px;left:24px;font:900 48px/.9 "Barlow Condensed";color:#e7c99b;text-shadow:0 2px 18px #0008}
+.community-kicker{font-size:9px;letter-spacing:.2em;font-weight:800;color:#e8c99b}
+.community-card h3{font:900 clamp(32px,2.8vw,46px)/.84 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:13px 0}
+.community-card p{font-size:11px;line-height:1.65;color:#f0e9df;margin:0 0 18px;max-width:220px}
+.community-card a{display:inline-block;background:#8c2338;color:#fff;padding:12px 18px;border-radius:0;font-size:9px;font-weight:800;letter-spacing:.13em;transition:background .25s,transform .25s}
+.community-card a:hover{background:#b43a50;transform:translateY(-2px)}
+.community-card small{font-size:9px;letter-spacing:.2em;margin-top:14px;color:#e8d9c6}
+@media(min-width:761px){.catalog-layout{grid-template-columns:minmax(0,1fr) clamp(230px,22vw,330px);gap:24px}.community-card{min-height:430px;padding:32px 28px}}
+@media(max-width:760px){.community-card{min-height:320px;padding:26px 22px}.community-card h3{font-size:38px}}
 .story{width:100%}
 @media(max-width:1100px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-layout{grid-template-columns:minmax(0,1fr) 190px}}
 @media(max-width:760px){
@@ -373,6 +377,24 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 }
 @media(min-width:761px) and (max-width:1100px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+
+/* PREMIUM EDITORIAL PASS — typography, spacing and image-led storytelling */
+.section{padding-top:clamp(54px,7vw,96px);padding-bottom:clamp(54px,7vw,96px)}
+.section-head{margin-bottom:clamp(24px,3vw,42px)}
+.section-head p{max-width:390px;font-size:13px;line-height:1.8}
+.category{border-radius:0;height:clamp(180px,20vw,270px)}
+.category strong{left:22px;bottom:22px;font-size:clamp(27px,2.5vw,36px);letter-spacing:-.02em}
+.catalog{padding-top:clamp(48px,6vw,82px);padding-bottom:clamp(48px,6vw,82px)}
+.catalog-banner{border-radius:0;min-height:clamp(220px,25vw,320px)}
+.product-photo{border-radius:0}
+.product-info h3{letter-spacing:.01em}
+.story{grid-template-columns:1.15fr .85fr;min-height:clamp(460px,48vw,650px)}
+.story-image{min-height:clamp(460px,48vw,650px);background-position:center 42%}
+.story-copy{max-width:650px}
+.quote{padding:clamp(70px,9vw,120px) 7vw}
+.contact-section{padding:clamp(54px,7vw,96px) 7vw}
+@media(max-width:760px){.section{padding-top:48px;padding-bottom:48px}.category{height:155px}.story{grid-template-columns:1fr}.story-image{min-height:310px}.story-copy{padding:42px 7vw}.quote{padding:60px 7vw}.contact-section{grid-template-columns:1fr;gap:32px;padding:52px 7vw}}
 
 /* FULLSCREEN HOMEPAGE HERO — make the opening visual fill the first viewport */
 .hero{
